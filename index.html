@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Prom 2026 · My Promposal</title>
+    <!-- Fonts: elegant and sophisticated -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f111a;
+            background-image: radial-gradient(circle at 30% 20%, rgba(55, 65, 85, 0.5) 0%, #07090f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            padding: 24px;
+        }
+
+        .book-wrapper {
+            perspective: 1600px;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .book {
+            position: relative;
+            width: 100%;
+            min-height: 620px;
+        }
+
+        .page {
+            background: #fefaf5;
+            background-image: linear-gradient(145deg, #fffaf3 0%, #fdf3e8 100%);
+            border-radius: 24px;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(180, 150, 120, 0.2);
+            padding: 2rem 2.2rem;
+            transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transform-origin: left center;
+            backface-visibility: hidden;
+            color: #1e2a32;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #2c3e2f;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-left: 4px solid #b48c5c;
+            padding-left: 1rem;
+            margin: 1rem 0 1.2rem 0;
+            color: #2c3e2f;
+        }
+
+        .subhead {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #9b7b5c;
+            margin-bottom: 0.5rem;
+        }
+
+        .time-message {
+            background: #ece3d8;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #3a4a3c;
+            margin: 1rem 0 1.5rem 0;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02), 0 3px 6px rgba(0,0,0,0.05);
+        }
+
+        .gif-single {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .gif-single img {
+            max-width: 280px;
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid #e9dfd1;
+            transition: transform 0.3s;
+        }
+        .gif-single img:hover {
+            transform: scale(1.01);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            background: #e9dfd1;
+            color: #2c3e2f;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .btn-primary {
+            background: #2c3e2f;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover {
+            background: #1f2c21;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbbfae;
+        }
+        .btn-outline:hover {
+            background: #f1e9df;
+        }
+
+        .why-button {
+            margin-top: 1rem;
+            background: #b48c5c;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .why-button:hover {
+            background: #9c7248;
+            transform: translateY(-1px);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 12, 18, 0.85);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s ease;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-card {
+            background: #ffffffea;
+            max-width: 480px;
+            width: 90%;
+            padding: 2rem 1.8rem;
+            border-radius: 32px;
+            box-shadow: 0 35px 50px -20px black;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            border: 1px solid #e2d5c4;
+        }
+        .modal-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e2f;
+        }
+        .modal-card p {
+            line-height: 1.5;
+            color: #2c2b28;
+            margin: 1rem 0;
+        }
+        .modal-card ul {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: #3c4a3a;
+        }
+        .modal-card li {
+            margin: 0.5rem 0;
+        }
+        .close-modal {
+            background: #2c3e2f;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .response-area {
+            background: #e9dfd1;
+            border-radius: 24px;
+            padding: 1rem;
+            margin: 1.2rem 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .page-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 24px 0 10px;
+        }
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: #cbbfae;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .dot.active {
+            background: #2c3e2f;
+            width: 22px;
+            border-radius: 10px;
+        }
+
+        .sound-control {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: rgba(44, 62, 47, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(180, 140, 92, 0.5);
+            border-radius: 60px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #fefaf5;
+            cursor: pointer;
+            z-index: 1500;
+            transition: all 0.2s;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+        }
+        .sound-control:hover {
+            background: #1f2c21;
+            transform: scale(1.02);
+        }
+        .sound-icon {
+            font-size: 1.2rem;
+        }
+
+        .music-note {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 0.7rem;
+            color: #cbbfae;
+            font-family: monospace;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 680px) {
+            .page {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .btn {
+                padding: 0.5rem 1.2rem;
+            }
+            .gif-single img {
+                max-width: 220px;
+            }
+            .sound-control {
+                bottom: 18px;
+                right: 18px;
+                padding: 6px 14px;
+            }
+            .music-note {
+                bottom: 18px;
+                left: 18px;
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="book-wrapper">
+    <div class="book" id="book">
+        <!-- PAGE 1: INTRO & TIME MESSAGE -->
+        <div class="page" id="page1">
+            <div class="subhead">prom - some time in July · a night i want to make the most of</div>
+            <h1>My promposal to Kiera Parke</h1>
+            <div class="time-message">
+                I know. It's April. Prom is in July. I know. <br>
+                But the best things are worth the wait. And the early bird gets the worm. 🪱🐦‍⬛
+            </div>
+            <div class="gif-single">
+                <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExejdwdzN4MWJyYzVlNW9qOW44N2hvM3o2eWF1djhiMHVyY3Zod2htMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kgNmWbG8lhPtmBHGqT/giphy.gif" alt="elegant dance under moonlight">
+            </div>
+            <p style="margin: 0.5rem 0 1rem 0; line-height: 1.4; font-weight: 300;">I wanted to ask you in a special way (and the only method I'm good at.)</p>
+            <div class="nav-buttons">
+                <button class="btn btn-primary" id="nextPage1">→ Next</button>
+                <button class="btn why-button" id="openWhyModalBtn">why you should choose me</button>
+            </div>
+            <div class="page-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+
+        <!-- PAGE 2: THE QUESTION & YES/NO -->
+        <div class="page" id="page2" style="display: none;">
+            <h2>the only question that matters</h2>
+            <p style="font-size: 1.05rem; margin: 1rem 0;">We've shared laughter, late-night talks, and moments that feel like they belong to a film. Now I'd like to share that night, with someone special to me.</p>
+            <div class="gif-single">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDkwcTFoMmt1ZWU0bnd6ZDJvbGNpbjM1d3M2aHc1ZWI4bzNhZXVseiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/zZbf6UpZslp3nvFjIR/giphy.gif" alt="cute couple">
+            </div>
+            <div style="text-align: center; margin: 1rem 0;">
+                <span style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600;">✨ Will you go to prom with me? ✨</span>
+            </div>
+            <div class="nav-buttons" style="justify-content: center; gap: 20px;">
+                <button class="btn btn-primary" id="yesButtonFinal">Yes — I'd love to</button>
+                <button class="btn btn-outline" id="noButtonPlayful">Not so fast...</button>
+            </div>
+            <div id="responseArea2" style="min-height: 70px; margin-top: 1rem;"></div>
+            <div class="nav-buttons" style="margin-top: 1rem;">
+                <button class="btn" id="prevPage2">← Back</button>
+                <button class="btn" id="nextPage3Preview">Next →</button>
+            </div>
+            <div class="page-dots"><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
+            <button class="btn why-button" id="openWhyModalBtn2" style="margin-top: 1rem;">why you should choose me</button>
+        </div>
+
+        <!-- PAGE 3: CELEBRATION / FINAL PAGE -->
+        <div class="page" id="page3" style="display: none;">
+            <h2>a proposal for july</h2>
+            <div id="finalMessageBlock" style="background: #ece3d8; border-radius: 28px; padding: 1.5rem; margin: 1rem 0;">
+                <p style="font-size: 1.1rem;">✨ Waiting for your answer... ✨<br>If you say yes, this page will light up with a promise.</p>
+            </div>
+            <div class="gif-single">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExazM1MmNrOGFxbWwxa3hxNmYyZmowcGt4NGxwaXh3dHVyZW9sNHUwbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/t8xgPfC5oNIRMrNooe/giphy.gif" alt="confetti and stars">
+            </div>
+            <p style="text-align: center; font-style: italic;">Looking forward to July ❤️</p>
+            <div class="nav-buttons">
+                <button class="btn" id="prevPage3">← Back to question</button>
+                <button class="btn btn-outline" id="restartBookBtn">Read from start</button>
+            </div>
+            <div class="page-dots"><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: why you should choose me -->
+<div class="modal-overlay" id="whyModal">
+    <div class="modal-card">
+        <h3>💫 why you should choose me</h3>
+        <p>I added this page just in case you needed a tiny bit more convincing. Here are 5 totally valid reasons:</p>
+        <ul>
+            <li>❤️ Firstly, and most importantly, you, Kiera Parke, are the only person I wanted to go with in the first place. I did ask you in lower 6 and you said you wouldn't go, I'm hoping you changed your mind.</li>
+            <li>🧑‍💻 This website took a lot of time and effort to make. Honestly you're worth the effort and regardless of your decision, I won't regret doing it.</li>
+            <li>🎓 It's going to be our final week of being high school students. I can't identify one other person I'd rather spend the night with.</li>
+            <li>💭 I used to daydream about us attending together. I want to fulfill this dream of mine.</li>
+            <li>💌 I think I owe you a lot more than I can say, and I want to at least make it one of your most memorable nights.</li>
+        </ul>
+        <p style="margin-top: 0.5rem;">Simply put: You're the most special person to me right now, and I want to spend the night with you in July. This is the least I could do.</p>
+        <div style="text-align: right; margin-top: 1.5rem;">
+            <button class="close-modal" id="closeModalBtn">Got it — thank you</button>
+        </div>
+    </div>
+</div>
+
+<!-- MUTE/UNMUTE BUTTON -->
+<div class="sound-control" id="soundToggle">
+    <span class="sound-icon" id="soundIcon">🔊</span>
+    <span id="soundText">Mute</span>
+</div>
+<div class="music-note">🎵 Unmute to hear the song.</div>
+
+<!-- MUSIC - REPLACE 'butterflies.mp3' WITH YOUR OWN MUSIC FILE -->
+<audio id="bgMusic" loop preload="auto" autoplay>
+    <source src="butterflies.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // ==================== MUSIC AUTO-PLAY + MUTE/UNMUTE ====================
+    const music = document.getElementById('bgMusic');
+    music.volume = 0.4;
+    music.loop = true;
+    let isMuted = false;
+    let autoplayAttempted = false;
+
+    function startMusic() {
+        if (autoplayAttempted) return;
+        autoplayAttempted = true;
+        music.play().then(() => {
+            isMuted = false;
+            updateMuteUI();
+        }).catch(() => {
+            isMuted = true;
+            updateMuteUI();
+            const enableAudio = () => {
+                music.play().catch(e=>console.log);
+                document.removeEventListener('click', enableAudio);
+                document.removeEventListener('touchstart', enableAudio);
+            };
+            document.addEventListener('click', enableAudio);
+            document.addEventListener('touchstart', enableAudio);
+        });
+    }
+    startMusic();
+
+    function updateMuteUI() {
+        const iconSpan = document.getElementById('soundIcon');
+        const textSpan = document.getElementById('soundText');
+        if (isMuted) {
+            music.volume = 0;
+            if(iconSpan) iconSpan.innerText = '🔇';
+            if(textSpan) textSpan.innerText = 'Unmute';
+        } else {
+            music.volume = 0.4;
+            if(iconSpan) iconSpan.innerText = '🔊';
+            if(textSpan) textSpan.innerText = 'Mute';
+        }
+    }
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+        isMuted = !isMuted;
+        updateMuteUI();
+        if (!isMuted && music.paused) music.play();
+    });
+
+    // ==================== PAGE TURNING - FIXED! ====================
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+    let currentPage = 1;
+    let isAnimating = false;
+
+    function goToPage(pageNumber, direction) {
+        if (isAnimating) return;
+        if (pageNumber === currentPage) return;
+        
+        const pages = {1: page1, 2: page2, 3: page3};
+        const currentPageElem = pages[currentPage];
+        const newPageElem = pages[pageNumber];
+        
+        if (!currentPageElem || !newPageElem) return;
+        
+        isAnimating = true;
+        
+        // Animate current page out
+        currentPageElem.style.transition = 'transform 0.4s ease, opacity 0.3s';
+        currentPageElem.style.transform = direction === 'next' ? 'rotateY(-130deg)' : 'rotateY(130deg)';
+        currentPageElem.style.opacity = '0';
+        
+        setTimeout(() => {
+            currentPageElem.style.display = 'none';
+            currentPageElem.style.transform = '';
+            currentPageElem.style.opacity = '1';
+            
+            // Show and animate new page in
+            newPageElem.style.display = 'block';
+            newPageElem.style.transform = direction === 'next' ? 'rotateY(25deg)' : 'rotateY(-25deg)';
+            newPageElem.style.opacity = '0.8';
+            
+            setTimeout(() => {
+                newPageElem.style.transition = 'transform 0.35s ease-out, opacity 0.3s';
+                newPageElem.style.transform = 'rotateY(0deg)';
+                newPageElem.style.opacity = '1';
+                
+                setTimeout(() => {
+                    newPageElem.style.transition = '';
+                    currentPage = pageNumber;
+                    updateDots();
+                    isAnimating = false;
+                }, 350);
+            }, 20);
+        }, 350);
+    }
+
+    function updateDots() {
+        document.querySelectorAll('.page-dots').forEach(container => {
+            const dots = container.querySelectorAll('.dot');
+            dots.forEach((dot, idx) => {
+                if (idx + 1 === currentPage) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        });
+    }
+
+    // Navigation event listeners - FIXED!
+    document.getElementById('nextPage1')?.addEventListener('click', () => goToPage(2, 'next'));
+    document.getElementById('prevPage2')?.addEventListener('click', () => goToPage(1, 'prev'));
+    document.getElementById('nextPage3Preview')?.addEventListener('click', () => goToPage(3, 'next'));
+    document.getElementById('prevPage3')?.addEventListener('click', () => goToPage(2, 'prev'));
+    document.getElementById('restartBookBtn')?.addEventListener('click', () => {
+        if (isAnimating) return;
+        resetYesNoState();
+        goToPage(1, 'prev');
+    });
+
+    // ==================== YES/NO LOGIC ====================
+    const yesBtn = document.getElementById('yesButtonFinal');
+    const noBtn = document.getElementById('noButtonPlayful');
+    const responseDiv = document.getElementById('responseArea2');
+    const finalMsgBlock = document.getElementById('finalMessageBlock');
+    let noClickCount = 0;
+    let answeredYes = false;
+    const noMessages = [
+        "Take your time. I'm genuinely asking, no pressure.",
+        "I understand. But imagine all this effort going to waste 😞",
+        "I promise I'll make it special. Give it a thought?",
+        "Alright, but I'll still save you a dance. Just in case.",
+        "Pretty please? I really wanna go with you."
+    ];
+
+    function resetYesNoState() {
+        if (yesBtn) yesBtn.disabled = false;
+        if (noBtn) noBtn.disabled = false;
+        answeredYes = false;
+        noClickCount = 0;
+        if(noBtn) noBtn.innerText = "Not so fast...";
+        if(responseDiv) responseDiv.innerHTML = '';
+        if(finalMsgBlock) finalMsgBlock.innerHTML = `<p style="font-size: 1.1rem;">✨ Waiting for your answer... ✨<br>If you say yes, this page will light up with a promise.</p>`;
+        if(yesBtn) yesBtn.style.opacity = '1';
+        if(noBtn) noBtn.style.opacity = '1';
+    }
+
+    function launchCelebration() {
+        canvasConfetti({ particleCount: 180, spread: 80, origin: { y: 0.6 }, colors: ['#b48c5c', '#2c3e2f', '#d4b48c', '#f5e7d9'] });
+        canvasConfetti({ particleCount: 80, spread: 120, origin: { y: 0.4, x: 0.2 }, startVelocity: 18 });
+        canvasConfetti({ particleCount: 80, spread: 120, origin: { y: 0.5, x: 0.8 }, startVelocity: 18 });
+    }
+
+    yesBtn.addEventListener('click', () => {
+        if (answeredYes || yesBtn.disabled) return;
+        answeredYes = true;
+        responseDiv.innerHTML = '<div class="response-area">💛 Yes! You just made this entirely worth it. I\'ll be the happiest person there. 💛</div>';
+        if (finalMsgBlock) {
+            finalMsgBlock.innerHTML = `<p style="font-size:1.2rem;">🎟️ Wow, you really said yes 🥹 🎟️</p>
+            <p>Now I have a real reason to go ❤️ ✨</p>`;
+        }
+        launchCelebration();
+        yesBtn.disabled = true;
+        noBtn.disabled = true;
+        yesBtn.style.opacity = '0.6';
+        noBtn.style.opacity = '0.6';
+        setTimeout(() => {
+            if(currentPage !== 3) goToPage(3, 'next');
+        }, 800);
+    });
+
+    noBtn.addEventListener('click', () => {
+        if (answeredYes) return;
+        if (noClickCount < noMessages.length) {
+            noBtn.innerText = noMessages[noClickCount];
+            noClickCount++;
+        } else {
+            noBtn.innerText = "I respect that — but my offer still stands 💫";
+        }
+        responseDiv.innerHTML = `<div style="background:#f3ede5; border-radius: 20px; padding: 12px; font-size:0.9rem;">🤍 That's okay — I'll wait till you're ready. No rush, but the invitation stays open. 🤍</div>`;
+        if (noClickCount === 3) {
+            const hint = document.createElement('div');
+            hint.innerText = "✨ (The 'Yes' button is glowing just in case) ✨";
+            hint.style.fontSize = '0.8rem';
+            hint.style.marginTop = '8px';
+            responseDiv.appendChild(hint);
+        }
+    });
+
+    // ==================== MODAL LOGIC ====================
+    const modal = document.getElementById('whyModal');
+    const openBtns = [document.getElementById('openWhyModalBtn'), document.getElementById('openWhyModalBtn2')];
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openModal() {
+        modal.classList.add('active');
+    }
+    function closeModal() {
+        modal.classList.remove('active');
+    }
+    openBtns.forEach(btn => {
+        if(btn) btn.addEventListener('click', openModal);
+    });
+    if(closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if(e.target === modal) closeModal();
+    });
+
+    // Initial setup
+    page1.style.display = 'block';
+    page2.style.display = 'none';
+    page3.style.display = 'none';
+    currentPage = 1;
+    updateDots();
+    resetYesNoState();
+</script>
+</body>
+</html>
